@@ -110,12 +110,3 @@ class MilestoneService:
         return session
 
 
-repo = InMemoryMilestoneRepo()
-
-service = MilestoneService(repo)
-
-m = service.create_milestone("FastAPI", 120)
-
-service.log_session(m.id, 30, "read docs")
-
-print(m.total_minutes(), m.completion_percent())
